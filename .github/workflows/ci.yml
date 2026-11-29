@@ -29,5 +29,10 @@ jobs:
         with:
           node-version: '26.7.0'
 
+      - name: Verify the locked deployment tool
+        run: |
+          npm ci
+          npm exec -- clasp --version
+
       - name: Run regression tests
         run: npm test
